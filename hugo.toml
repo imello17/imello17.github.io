@@ -1,39 +1,25 @@
-baseURL = 'https://example.com'
-languageCode = 'en-us'
-title = "Your Name"
+baseURL = 'https://imello.net/'
+locale = 'en-us'
+title = "Ian Mello"
 theme = "enervoid-theme"
 
 [menus]
   [[menus.main]]
-    name = 'Blog'
+    name = 'Writing'
     pageRef = '/blog'
     weight = 10
 
   [[menus.main]]
-    name = 'Personal'
-    pageRef = '/personal'
-    weight = 20
-
-  [[menus.main]]
     name = 'Projects'
     pageRef = '/projects'
-    weight = 30
+    weight = 20
 
 [params]
-  avatar = "https://picsum.photos/200"
+  avatar = "/images/avatar.jpg"
 
   [[params.socials]]
-      link = "https://github.com/yourgithub"
+      link = "https://github.com/imello17"
       icon = "devicon-github-original"
-  [[params.socials]]
-      link = "https://twitter.com/yourx"
-      icon = "devicon-twitter-original"
-   [[params.socials]]
-      link = "https://linkedin.in/yourlinkedin"
-      icon = "devicon-linkedin-plain"
-    [[params.socials]]
-      link = "https://itch.io/profile/youritch"
-      icon = "fa-brands fa-itch-io" 
 
 [markup]
   [markup.goldmark]

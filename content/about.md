@@ -1,3 +1,7 @@
++++
+title = "About"
++++
+
 I'm an AI/ML graduate student working at the intersection of applied machine learning and algorithmic accountability. My academic background spans machine learning, evolutionary computation, neural networks, and responsible AI engineering, and I'm currently completing a master's degree with a focus that bridges technical AI research and the governance questions increasingly shaping how AI gets built and deployed.
 
 
