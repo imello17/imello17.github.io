@@ -1,7 +1,7 @@
 +++
 title = 'Brain Network Analysis'
 date = '2026-12-07'
-draft = true
+draft = false
 topic = 'Machine Learning'
 tags = ['machine-learning', 'neuroimaging', 'graph-features', 'scikit-learn', 'statistics']
 summary = 'Replicated a brain-connectivity sex-classification study with nested CV and permutation tests: 57.7% balanced accuracy.'

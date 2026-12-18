@@ -1,7 +1,7 @@
 +++
 title = 'Werewolf over gRPC'
 date = '2026-11-11'
-draft = true
+draft = false
 topic = 'Systems'
 tags = ['distributed-systems', 'grpc', 'asyncio', 'mtls', 'python']
 summary = 'Multiplayer Werewolf over async gRPC streams, with mutual TLS tying each player to a certificate and Linux user.'

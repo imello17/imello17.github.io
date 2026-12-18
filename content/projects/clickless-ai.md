@@ -1,7 +1,7 @@
 +++
 title = 'ClickLess AI'
 date = '2026-12-07'
-draft = true
+draft = false
 topic = 'Conversational AI'
 tags = ['llm', 'evaluation', 'knowledge-graph', 'nlp', 'python']
 summary = 'LLM-based EV charging planner; I built the evaluation, where the LLM setup raised exact request match from 0.38 to 0.72.'

@@ -1,7 +1,7 @@
 +++
 title = 'CIFAR-10 Image Classifier'
 date = '2026-04-27'
-draft = true
+draft = false
 topic = 'Machine Learning'
 tags = ['deep-learning', 'cnn', 'tensorflow', 'computer-vision', 'streamlit']
 summary = 'A compact CNN for the 10 CIFAR-10 classes with a Streamlit upload app; about 72% test accuracy.'
