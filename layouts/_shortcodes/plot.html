@@ -1,0 +1,16 @@
+{{- /*
+  plot: a figure with a white background (e.g. a matplotlib plot), framed in a light,
+  padded, rounded box so it sits cleanly on the dark theme.
+  Usage: {{< plot src="/images/projects/<slug>/<file>.png" alt="..." caption="..." >}}
+  caption is optional and may contain Markdown.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+<figure class="my-8">
+  <div class="rounded-lg border border-gray-700/70 bg-white p-3 sm:p-4">
+    <img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async" class="block w-full h-auto">
+  </div>
+  {{- with .Get "caption" }}
+  <figcaption class="mt-2 text-sm sm:text-base text-gray-400 text-center leading-snug">{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

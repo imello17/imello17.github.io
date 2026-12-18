@@ -16,6 +16,8 @@ theme = "enervoid-theme"
 
 [params]
   avatar = "/images/avatar.jpg"
+  # Order of topic groups on /projects/. A project's `topic` must match one exactly, or it lands under "Other".
+  projectTopics = ["Conversational AI", "Machine Learning", "Systems"]
 
   [[params.socials]]
       link = "https://github.com/imello17"

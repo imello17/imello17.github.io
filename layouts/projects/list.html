@@ -1,0 +1,58 @@
+{{- /*
+  Site override of themes/enervoid-theme/layouts/projects/list.html.
+  Changes from the theme:
+    - Projects are grouped under one heading per topic, in site.Params.projectTopics order.
+      Topics with no projects are skipped; an unknown or missing `topic` goes under "Other".
+    - Cards link to the project's own page; GitHub / website are small icon links on the card.
+    - The card summary uses .RawSummary instead of the deprecated .Params.summary.
+*/ -}}
+{{ define "main" }}
+<main class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-12 text-gray-100">
+  <header class="mb-8">
+    <h1 class="text-2xl sm:text-3xl md:text-4xl tracking-wide text-white">{{ .Title }}</h1>
+    <p class="mt-2 text-sm sm:text-base text-gray-400">
+      {{ len .RegularPages }} items under this folder.
+    </p>
+    {{- with .Content }}
+    <div class="mt-4 text-base sm:text-lg text-gray-300 leading-relaxed">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  {{- $pages := .RegularPages.ByDate.Reverse -}}
+  {{- $topics := site.Params.projectTopics | default slice -}}
+
+  {{- /* Build the ordered list of groups: known topics first, then "Other". */ -}}
+  {{- $groups := slice -}}
+  {{- range $topics -}}
+    {{- $topic := . -}}
+    {{- with where $pages "Params.topic" $topic -}}
+      {{- $groups = $groups | append (dict "name" $topic "pages" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $other := slice -}}
+  {{- range $pages -}}
+    {{- if not (in $topics (.Params.topic | default "")) -}}
+      {{- $other = $other | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $other -}}
+    {{- $groups = $groups | append (dict "name" "Other" "pages" .) -}}
+  {{- end -}}
+
+  <div class="space-y-12">
+    {{- range $groups }}
+    <section id="{{ .name | anchorize }}" class="scroll-mt-24">
+      <h2 class="mb-4 flex items-baseline gap-3 text-xl sm:text-2xl tracking-wide text-blue-200">
+        <a href="#{{ .name | anchorize }}" class="hover:text-white transition-colors">{{ .name }}</a>
+        <span class="text-sm text-gray-500 font-mono">{{ len .pages }}</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {{- range .pages }}
+        {{ partial "project-card.html" . }}
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  </div>
+</main>
+{{ end }}
