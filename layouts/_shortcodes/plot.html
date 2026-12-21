@@ -1,13 +1,21 @@
 {{- /*
-  plot: a figure with a white background (e.g. a matplotlib plot), framed in a light,
-  padded, rounded box so it sits cleanly on the dark theme.
+  plot: a figure framed in a rounded, bordered box.
+  Default: a white padded card, for plots drawn on a white background (e.g. default matplotlib).
+  dark=true: no white card, for figures drawn on a dark background (#191919);
+  the image sits on a matching dark frame with a thin border.
   Usage: {{< plot src="/images/projects/<slug>/<file>.png" alt="..." caption="..." >}}
+         {{< plot src="/images/writing/<slug>/<file>.png" alt="..." caption="..." dark=true >}}
   caption is optional and may contain Markdown.
 */ -}}
 {{- $src := .Get "src" -}}
 {{- $alt := .Get "alt" | default "" -}}
+{{- $dark := eq (printf "%v" (.Get "dark")) "true" -}}
 <figure class="my-8">
+  {{- if $dark }}
+  <div class="rounded-lg border border-gray-700/70 bg-[#191919] overflow-hidden">
+  {{- else }}
   <div class="rounded-lg border border-gray-700/70 bg-white p-3 sm:p-4">
+  {{- end }}
     <img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" decoding="async" class="block w-full h-auto">
   </div>
   {{- with .Get "caption" }}
