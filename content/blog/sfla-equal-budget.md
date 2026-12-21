@@ -1,7 +1,7 @@
 +++
 title = "The shuffled frog-leaping algorithm at an equal evaluation budget"
 date = 2026-12-21
-draft = true
+draft = false
 authors = ["Ian Mello", "Saurabh Dingwani"]
 tags = ["metaheuristics", "swarm-intelligence", "optimization", "benchmarking", "evolutionary-computation"]
 summary = "More memeplexes and deeper local search looked better, but those settings also got up to 30× more evaluations. At an equal budget, part of the memeplex effect survives, the local-depth effect mostly doesn't, and SFLA never beats the better of an untuned PSO and an untuned GA."
@@ -148,8 +148,9 @@ The part that survives isn't explained by "more worst frogs improved per shuffle
 because at an equal budget every setting performs roughly the same number of
 updates. What differs is how those updates are organized: twelve memeplexes of five
 frogs each, reshuffled every 96 updates at q = 8, against three memeplexes of twenty,
-reshuffled every 24 updates. TODO: separate memeplex size from shuffle frequency
-(for example by varying P with m) before attributing the remaining effect to either.
+reshuffled every 24 updates. We haven't tested whether the remaining effect comes
+from memeplex size or from how often the population is reshuffled; separating the two
+(for example by varying P with m) is the next experiment.
 
 ## Against PSO and a GA
 
@@ -185,7 +186,6 @@ choosing pipe sizes for a network at minimum cost while meeting pressure
 constraints (Eusuff & Lansey, 2003). It was then formalized as a general memetic
 metaheuristic for discrete optimization (Eusuff, Lansey & Pasha, 2006). The
 continuous version used here follows the same leap rule on real-valued vectors.
-TODO: add other application areas only with a reference that supports each one.
 
 ## What we take from it
 

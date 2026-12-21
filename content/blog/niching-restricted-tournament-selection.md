@@ -1,7 +1,7 @@
 +++
 title = "Keeping a genetic algorithm on five peaks at once: restricted tournament selection"
 date = 2026-12-21
-draft = true
+draft = false
 tags = ["evolutionary-computation", "genetic-algorithms", "niching", "optimization"]
 summary = "An elitist GA collapses onto one of five equal peaks in every run. Restricted tournament selection keeps all five, as long as its window is large enough."
 +++

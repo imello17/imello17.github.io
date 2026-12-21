@@ -1,7 +1,7 @@
 +++
 title = "Evolution strategy vs differential evolution on 20-D Rosenbrock, at an equal budget"
 date = 2026-12-21
-draft = true
+draft = false
 tags = ["evolutionary-computation", "evolution-strategies", "differential-evolution", "optimization", "benchmarking"]
 summary = "At the same 70,000 evaluations, differential evolution ends lower, but a self-adaptive ES is ahead for the first 22,000 evaluations and stalls in 5 of 30 runs. Which one is better depends on when you stop."
 +++
@@ -113,8 +113,8 @@ selection discards the parents every generation, so a run can lose its best poin
 and settle in a worse region. And per-coordinate step sizes cannot represent a step
 along a diagonal valley, only an axis-aligned ellipse. An ES that adapts a full
 covariance matrix (CMA-ES) addresses exactly that, and it would be the natural next
-comparison. TODO: run CMA-ES at the same 70,000-evaluation budget before
-claiming it fixes the stalls.
+comparison. We haven't run CMA-ES here, so whether it removes the stalls at this
+budget is untested.
 
 ## Limits
 
